@@ -147,7 +147,7 @@ def lsm_price(paths, K, r, T, option="put", degree=3):
 def run_lsm_pricing(S0, K, r, sigma, T, n_paths, n_exercise_per_year):
 
     # Total number of exercise time steps.
-    n_steps = int(n_exercise_per_year)
+    n_steps = int(n_exercise_per_year * T)
 
     # Simulate stock price paths under GBM.
     paths = simulate_gbm(S0, r, sigma, T, n_steps, n_paths, antithetic=True, seed=42)
